@@ -1,0 +1,320 @@
+
+html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجرنا الإلكتروني</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .product-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .product-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-image img:hover {
+            transform: scale(1.03);
+        }
+        
+        .product-details {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .product-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .product-description {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        
+        .order-form {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 10px 10px 0 0;
+            margin-top: 20px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .product-section {
+                flex-direction: column;
+            }
+            
+            .product-image, .product-details {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>متجرنا الإلكتروني</h1>
+            <p>تسوق بثقة وسهولة</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="product-section">
+            <div class="product-image">
+                <img src="produit.jpeg" alt="المنتج" id="product-img">
+            </div>
+            <div class="product-details">
+                <h2 class="product-title">منتجنا الرائع</h2>
+                <p class="product-description">
+                    هذا المنتج عالي الجودة مصمم ليلبي جميع احتياجاتك. صنع بدقة وعناية فائقة لضمان رضاك التام. 
+                    يتميز هذا المنتج بمتانة فائقة وتصميم أنيق يناسب جميع الأذواق.
+                </p>
+                <p class="product-price">السعر: 500 درهم</p>
+                <div class="features">
+                    <h3>مميزات المنتج:</h3>
+                    <ul>
+                        <li>جودة عالية في التصنيع</li>
+                        <li>ضمان لمدة سنة كاملة</li>
+                        <li>توصيل سريع لباب المنزل</li>
+                        <li>دعم فني على مدار الساعة</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="order-form">
+            <h2 class="form-title">طلب المنتج</h2>
+            <div class="success-message" id="success-message">
+                تم إرسال طلبك بنجاح! سنتصل بك قريباً لتأكيد الطلب.
+            </div>
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل:</label>
+                    <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني:</label>
+                    <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف:</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="أدخل رقم هاتفك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">العنوان الكامل:</label>
+                    <textarea id="address" name="address" rows="3" required placeholder="أدخل عنوانك الكامل"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">الكمية المطلوبة:</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+                
+                <button type="submit">إرسال الطلب</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 جميع الحقوق محفوظة - متجرنا الإلكتروني</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // في بيئة حقيقية، هنا سيتم إرسال البيانات إلى الخادم
+            // ولكن بما أننا لا نملك خادمًا، سنقوم بمحاكاة الإرسال
+            
+            // جمع بيانات النموذج
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                quantity: document.getElementById('quantity').value,
+                product: 'منتجنا الرائع'
+            };
+            
+            // في التطبيق الحقيقي، نستخدم fetch أو XMLHttpRequest لإرسال البيانات
+            // إلى الخادم الذي بدوره سيرسلها إلى البريد الإلكتروني
+            console.log('بيانات الطلب:', formData);
+            
+            // إظهار رسالة النجاح
+            document.getElementById('success-message').style.display = 'block';
+            
+            // مسح النموذج
+            document.getElementById('order-form').reset();
+            
+            // تمرير البيانات إلى دالة محاكاة الإرسال
+            simulateEmailSending(formData);
+        });
+        
+        function simulateEmailSending(data) {
+            // هذه الدالة تحاكي إرسال البريد الإلكتروني
+            // في التطبيق الحقيقي، نستخدم خدمة مثل EmailJS أو نكتب كود الخادم
+            console.log('تم إرسال الطلب إلى: achraf@gmail.com');
+            console.log('محتوى البريد:');
+            console.log('الزبون: ' + data.name);
+            console.log('البريد الإلكتروني: ' + data.email);
+            console.log('الهاتف: ' + data.phone);
+            console.log('العنوان: ' + data.address);
+            console.log('الكمية: ' + data.quantity);
+            console.log('المنتج: ' + data.product);
+            
+            // تنبيه للمستخدم (في التطبيق الحقيقي لا نستخدم alert)
+            alert('شكراً لك! تم استلام طلبك وسنتصل بك قريباً.\n\nسيتم إرسال تفاصيل الطلب إلى: achraf@gmail.com');
+        }
+        
+        // معالجة صورة المنتج في حالة عدم وجودها
+        document.getElementById('product-img').onerror = function() {
+            this.src = 'https://via.placeholder.com/500x500/6a11cb/ffffff?text=صورة+المنتج';
+        };
+    </script>
+</body>
+</html>
+
